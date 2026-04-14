@@ -1,0 +1,22 @@
+{
+  "name": "agent-policy-fuzz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fuzz": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "test": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --preset full --test-mode all --workspace-only --runs 100 --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "test:quick": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --preset full --test-mode all --workspace-only --runs 5 --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "test:full": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --preset full --test-mode all --workspace-only --runs 1000 --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "test:legacy": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --preset full --test-mode legacy --workspace-only --runs 100 --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "test:matrix": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --preset full --test-mode matrix --workspace-only --runs 100 --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "test:stable": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --preset stable --test-mode all --workspace-only --runs 100 --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "test:stable:quick": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --preset stable --test-mode all --workspace-only --runs 5 --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "generate": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/agent-policy-fuzz.ts --generator openai --generate-only --runs 10 --out ../agent-policy-fuzz/.tmp/agent-policy-fuzz",
+    "diagnose:llm": "cd ../openclaw && pnpm tsx ../agent-policy-fuzz/scripts/diagnose-llm-provider.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
